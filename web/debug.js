@@ -34,6 +34,7 @@ window.addEventListener('load', function () {
       else if (k === 'curtain') { var pr = v.split(','); g.runTask(R('./js/ui/curtain.js').scene(g, pr[0], pr[1])); }
       else if (k === 'coinbag') { g.runTask(R('./js/ui/chestfx.js').coinBag(g, +v)); }
       else if (k === 'herb5') { g.runTask(R('./js/ui/chestfx.js').reveal(g, [{ type: 'item', id: 'herb', qty: 5, rarity: 'common', name: '疗伤草 ×5' }])); }
+      else if (k === 'doom') { var b = g.scene; if (b && b.heroes) b.heroes.forEach(function (h) { h.hp = 0; }); }
       else if (k === 'say') { var UI = R('./js/ui/ui.js'); g.runTask(UI.say(g, v, '塞拉斯，这一次……我会跟你一起去。\n你砍得倒魔物，可治不好伤口。')); }
       else if (k === 'hp') { var p = v.split(','); ST.s.heroes[p[0]].hp = +p[1]; }
     });

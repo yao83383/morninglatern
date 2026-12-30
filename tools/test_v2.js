@@ -222,6 +222,32 @@ check('gold-only ad finished', f < 6000);
 check('gold-only ad gives gold', ST.s.gold > g1);
 check('gold-only ad gives no items', JSON.stringify(ST.s.items) === it1);
 
+// 失败后看广告复活（每场限一次）
+{
+  game.tasks.clear(); game.ui.length = 0; game.busy = 0; game.scene = ms;
+  global.__adDevSimulate = true;
+  ST.s.party = ['silas', 'mira'];
+  ['silas', 'mira'].forEach((id) => (ST.hero(id).lv = 1));
+  ST.healAll();
+  ST.s.autoBattle = true;
+  let result = null, revivedSeen = false;
+  game.runTask((function* () { result = yield* game.battleGen('t_g', { noEscape: true }); })());
+  let g = 0;
+  while (game.scene.kind !== 'battle' && g++ < 300) frame();
+  const b = game.scene;
+  // 让魔女秒杀：攻击力拉满
+  b.enemies.forEach((e) => (e.atk = 9999, e.mag = 9999));
+  g = 0;
+  while ((game.busy || game.ui.length || game.scene.kind === 'battle') && g++ < 40000) {
+    if (b.revived) revivedSeen = true;
+    frame(g % 6 === 0 ? 'a' : null);
+  }
+  check('defeat offers ad revive and revives', revivedSeen);
+  check('second defeat ends battle as lose', result === 'lose' && g < 40000);
+  global.__adDevSimulate = false;
+  game.tasks.clear(); game.ui.length = 0; game.busy = 0; game.scene = ms;
+}
+
 // 全剧终
 game.tasks.clear(); game.ui.length = 0; game.busy = 0;
 game.scene = ms;

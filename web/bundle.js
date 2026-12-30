@@ -14798,6 +14798,14 @@ class Game {
     yield* this.fadeOut(40);
     this.fade = 1;
     yield* UI.notice(this, 'GAME OVER\n\n星灯的光芒……熄灭了。', { y: 90 });
+    const slot = ST.latestSlot();
+    if (slot >= 0) {
+      const c = yield* UI.choice(this, '', ['读取最近存档', '回到标题']);
+      if (c === 0) {
+        this.ui.length = 0;
+        return yield* this.startLoad(slot);
+      }
+    }
     this.toTitle();
   }
   *endDemo() {
@@ -15007,7 +15015,10 @@ class Battle {
     this.phase = 'main';
     while (true) {
       if (!this.standing(this.enemies).length) return yield* this.victory();
-      if (!this.standing(this.heroes).length) return yield* this.defeat();
+      if (!this.standing(this.heroes).length) {
+        if (yield* this.defeat()) continue; // 看广告复活后继续战斗
+        return;
+      }
       if (this.escaped) return yield* this.escape();
       if (this.queue.length) {
         const act = this.queue.shift();
@@ -15738,13 +15749,53 @@ class Battle {
     }
     this.finish('win');
   }
+  // 返回 true 表示看广告复活、继续战斗
   *defeat() {
     this.phase = 'defeat';
+    this.ready = [];
     AU.stopBgm(90);
     yield 40;
-    this.writeBack();
     yield* UI.notice(this.game, '全军覆没……', { y: 60 });
+    const ADS = require('../systems/ads.js');
+    if (ADS.enabled() && !this.revived) {
+      const c = yield* UI.choice(this.game, '要看一段广告，让大家重新站起来吗？\n（全员以一半 HP 复活，每场战斗限一次）', ['看广告复活', '放弃']);
+      if (c === 0 && (yield* this.adRevive())) return true;
+    }
+    this.writeBack();
     this.finish('lose');
+    return false;
+  }
+  *adRevive() {
+    const game = this.game;
+    const ADS = require('../systems/ads.js');
+    const CU = require('../ui/curtain.js');
+    const star = CU.pickHero();
+    yield* CU.scene(game, star, 'sorry');
+    const ok = yield ADS.show(game);
+    if (!ok) {
+      yield* UI.notice(game, '广告未看完，无法复活。');
+      return false;
+    }
+    yield* CU.scene(game, star, 'thanks');
+    this.revived = true;
+    for (const h of this.heroes) {
+      h.hp = Math.max(1, Math.floor(h.mhp * 0.5));
+      h.status = {};
+      h.buffs = { atk: 0, def: 0 };
+      h.pose = 'idle';
+      h.poseT = 0;
+      h.atb = 0;
+      h.waiting = false;
+      h.defending = false;
+      this.pop(h, '复活', '#60ff80');
+    }
+    this.queue = [];
+    this.ready = [];
+    game.flash = { color: '#fff6c0', a: 0.9 };
+    AU.se('holy');
+    AU.playBgm(this.bgm && AU.has(this.bgm) ? this.bgm : this.boss ? 'boss' : 'battle', { fade: 0, restart: true });
+    this.phase = 'main';
+    return true;
   }
   *escape() {
     this.phase = 'escape';

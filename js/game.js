@@ -421,6 +421,14 @@ class Game {
     yield* this.fadeOut(40);
     this.fade = 1;
     yield* UI.notice(this, 'GAME OVER\n\n星灯的光芒……熄灭了。', { y: 90 });
+    const slot = ST.latestSlot();
+    if (slot >= 0) {
+      const c = yield* UI.choice(this, '', ['读取最近存档', '回到标题']);
+      if (c === 0) {
+        this.ui.length = 0;
+        return yield* this.startLoad(slot);
+      }
+    }
     this.toTitle();
   }
   *endDemo() {
