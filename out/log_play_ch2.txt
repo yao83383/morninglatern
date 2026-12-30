@@ -1,0 +1,72 @@
+== 第一章结尾：relight → c2_start ==
+  ✓ c2_started  C2-1 开场
+  ✓ bran_mark_seen
+→ field  (20,25)  silas Lv9, mira Lv9, bran Lv8
+→ world  (12,51)  silas Lv9, mira Lv9, bran Lv8
+→ c2_town  (1,13)  silas Lv9, mira Lv9, bran Lv8
+  ✓ 大地图提示（C2-2）
+  ✓ c2_arrived  C2-3 进港
+→ c2_academy  (10,11)  silas Lv9, mira Lv9, bran Lv8
+  ✓ eileen_joined  C2-4/5 艾琳加入
+  ✓ c2_q_books_on  支线：逾期的三本书
+→ c2_town  (17,5)  silas Lv9, mira Lv9, bran Lv8, eileen Lv1
+  [debug] 购买并装备 潮钢剑（剩 712G）
+→ c2_lighthouse  (6,7)  silas Lv9, mira Lv9, bran Lv8, eileen Lv1
+  ✓ c2_met_heid  C2-6 老海德
+→ c2_town  (32,4)  silas Lv9, mira Lv9, bran Lv8, eileen Lv1
+  ✓ c2_forge_intro  C2-7 锻造教学
+  ✓ c2_q_lostgirl_on  支线：雾里的小莉
+→ world  (46,45)  silas Lv9, mira Lv9, bran Lv8, eileen Lv1
+→ c2_marsh  (20,28)  silas Lv9, mira Lv9, bran Lv8, eileen Lv1
+  ✓ _trig_c2_marsh_enter  C2-8 沉默提示
+  ✓ c2_girl_found  找到小莉
+  battle#5 沼泥蛙/沼泥蛙 win 13s  silas Lv9, mira Lv9, bran Lv9, eileen Lv6  hp 182/182 132/132 217/260 135/135
+  battle#10 苇影蛇/雾鳞蛾/苇影蛇 win 25s  silas Lv10, mira Lv10, bran Lv10, eileen Lv8  hp 159/195 91/141 274/275 151/151
+  练级 雾沼：13 场 → silas Lv11, mira Lv11, bran Lv11, eileen Lv9，金币 2917
+  [debug] 购买并装备 锚斧（剩 2067G）
+  [debug] 购买并装备 鲨皮甲（剩 1267G）
+  [debug] 购买并装备 潮纹斗篷（剩 567G）
+  battle#15 沼泥蛙/雾鳞蛾/沼泥蛙 win 17s  silas Lv11, mira Lv11, bran Lv11, eileen Lv9  hp 165/208 150/150 290/290 159/159
+  ✓ c2_seal_open  C2-8 解开封印
+→ c2_dungeon1  (15,22)  silas Lv11, mira Lv11, bran Lv11, eileen Lv9
+  ✓ 石碑「星幕」
+  [debug] 使用魔导书·雷针
+  ✓ c2_p1  C2-9 推石（谜题 A）
+  battle#20 活字傀儡/雾鳞蛾 win 12s  silas Lv12, mira Lv12, bran Lv12, eileen Lv10  hp 221/221 159/159 305/305 93/167
+  battle#25 雾鳞蛾/蛀书蠹/雾鳞蛾 win 23s  silas Lv13, mira Lv13, bran Lv12, eileen Lv11  hp 215/234 159/168 229/305 171/175
+  练级 1F：10 场 → silas Lv13, mira Lv13, bran Lv13, eileen Lv12，金币 2867
+  [debug] 购买并装备 潮音杖（剩 2067G）
+  [debug] 购买并装备 书院法袍（剩 1317G）
+  [debug] 购买并装备 柏油皮甲（剩 467G）
+  [debug] 购买 回春药 ×5（剩 117G）
+→ c2_dungeon2  (15,18)  silas Lv13, mira Lv13, bran Lv13, eileen Lv12
+  ✓ c2_pw  西板
+  ✓ c2_sluice  开关
+  ✓ c2_pe  东板
+  ✓ c2_north_open  谜题 B 北闸
+  ✓ c2_severin_free  C2-10 救出赛弗林
+  battle#30 活字傀儡/活字傀儡 win 18s  silas Lv13, mira Lv13, bran Lv13, eileen Lv12  hp 234/234 168/168 320/320 183/183
+  battle#35 活字傀儡/活字傀儡 win 18s  silas Lv14, mira Lv14, bran Lv14, eileen Lv13  hp 159/247 177/177 335/335 191/191
+  battle#40 浸墨幽魂/浸墨幽魂 win 12s  silas Lv14, mira Lv14, bran Lv14, eileen Lv13  hp 138/247 177/177 329/335 191/191
+  练级 2F：15 场 → silas Lv15, mira Lv15, bran Lv15, eileen Lv14，金币 3592
+  [debug] 锻造 墨晶杖
+  [debug] 购买 回春药 ×6（剩 2772G）
+  [debug] 购买 醒言叶 ×4（剩 2652G）
+  [debug] 购买并装备 蛇骨护符（剩 2052G）
+  battle#45 蛀书蠹/活字傀儡/蛀书蠹 win 16s  silas Lv15, mira Lv15, bran Lv15, eileen Lv14  hp 260/260 186/186 308/350 199/199
+→ c2_dungeon3  (12,17)  silas Lv15, mira Lv15, bran Lv15, eileen Lv14
+  ✓ 隐藏石碑「清心祷」
+  ✓ c2_q_books_on
+  ✓ c2_inner_open  内门
+  [debug] Boss 前回复（存档点在 (16,12)）  silas Lv15, mira Lv15, bran Lv15, eileen Lv14
+  Boss 前道具：{"herb":8,"ether_drop":7,"antidote":3,"revive_feather":3,"c2_seal_key":1,"c2_mat_scale":3,"c2_mat_bogwood":3,"c2_book_1":1,"c2_mat_ink":7,"voice_leaf":9,"hi_herb":10,"c2_book_2":1,"c2_tower_key":1,"c2_ink_wand":1,"c2_book_3":1}
+  Boss 前装备：silas:c2_tide_sword/c2_shark_mail/c2_snakebone_charm  mira:c2_tide_rod/c2_scholar_robe  bran:c2_anchor_axe/c2_tar_leather  eileen:c2_ink_wand/c2_tide_cloak
+  battle#47 飞页/缄墨书灵/飞页 win 120s  silas Lv16, mira Lv16, bran Lv16, eileen Lv15  hp 273/273 143/195 239/365 132/207
+  ✓ c2_boss_down  C2-12 击败缄墨书灵（120 秒）
+  ✓ c2_greycrown_met  C2-13 灰冕
+  ✓ c2_lamp_lit  C2-14 海灯重燃
+  ✓ c2_done  第二章完成 → 第三章入口
+  ✓ c3_started  已交接第三章 c3_start
+
+战斗 47 场，最终 silas Lv16, mira Lv16, bran Lv16, eileen Lv15，金币 4347，用时 26 分钟（游戏内帧）
+==== errors: 0

@@ -1,0 +1,164 @@
+PASS c5_start: chapter 5
+PASS c5_start: flags
+PASS c5_start: ship placed
+PASS c5_start: on world (30,31)
+PASS arrive c5_castle
+PASS C5-2 camp flag
+PASS reach Serin
+PASS quest stone on
+PASS reach Holm
+PASS Holm gave page
+PASS reach Holm again
+PASS reach Tobin
+PASS quest lastforge on
+PASS reach Tobin check (no iron)
+PASS reach merchant
+  merchant: gold [33m60000[39m -> [33m60000[39m
+PASS reach medic inn
+PASS reach campfire
+PASS reach knight a
+PASS reach knight b
+PASS reach citizen 1
+PASS reach citizen 2
+PASS reach citizen 3
+PASS reach citizen 4
+PASS reach citizen 5
+PASS reach citizen 6
+PASS 6 citizens restored
+PASS reach Serin reward
+PASS quest stone done
+PASS reach Serin after
+PASS reach lamp sign
+PASS reach lamp sign 2
+PASS reach statue
+PASS reach house
+PASS reach castle chest
+PASS castle chest
+PASS enter c5_castle_in
+PASS C5-3 decree
+PASS reach acolyte
+PASS reach decree sign
+PASS reach altar
+PASS reach hall chest
+PASS enter c5_tower1
+PASS tower tip ran
+PASS O2 on fake plate
+PASS trap flag on
+PASS trap gate blocks P3 corridor
+PASS trap flag off after leaving PX
+PASS O2 on P2
+PASS O1 on P1
+PASS not aligned yet
+PASS reach starfire chest
+PASS tome_starfire
+PASS reach tower chest
+PASS reach mural stars
+PASS reach mural crack
+PASS reach exit gate (closed)
+PASS O3 on P3
+PASS C5-4 star aligned
+PASS exit gate open
+PASS guard trigger stops boulder before exit corridor
+PASS exit corridor still reachable
+PASS enter c5_tower2
+PASS reach stele heaven_hymn
+PASS mira learned heaven_hymn
+PASS reach save t2
+PASS reach chest t2
+PASS reach seal msg
+PASS reach guard
+PASS reach Vesta
+PASS battle c5_g_vesta won
+PASS C5-5 vesta down
+PASS C5-6 abyss open + key + iron
+PASS vesta hidden
+PASS reach Serin t2
+PASS fixedIf: boulders keep last positions after reload
+PASS plates stay latched, gate open
+PASS back in castle
+PASS reach Tobin forge scene
+PASS quest lastforge done
+PASS bran learned thousand_fold
+PASS reach Tobin after
+PASS reach anvil
+  forged (sword/axe/crest): 0/0/0 -> 1/0/0
+PASS forged at least one c5 recipe
+PASS enter c5_abyss1
+PASS abyss entered intro
+PASS reach crack sign
+PASS reach save a1
+PASS lava before V1
+PASS reach V1
+PASS V1 opened path
+PASS reach V1 again (stuck)
+PASS reach V2
+PASS V2 opened path
+PASS reach bait chest
+PASS reach V3 trap
+PASS V3: west lava returned
+PASS V3: detour opened
+PASS reach iron chest (detour nook)
+PASS coreiron chest
+PASS detour reaches save point (2,13)
+PASS ash ambush battle
+PASS reach chest a1 c
+PASS enter c5_abyss2
+PASS reach mural net
+PASS reach mural cut
+PASS reach aether chest
+PASS tome_aether
+PASS reach chest a2 e
+PASS reach stardust chest
+PASS reach heart seal (closed)
+PASS reach last stele
+PASS C5-8 truth3
+PASS mira learned lamp_chart
+PASS reach stele again
+PASS reach save a2
+PASS return light -> camp
+PASS gate shortcut -> abyss2
+PASS enter c5_abyss3
+PASS heart entered flag
+PASS reach save a3
+PASS battle c5_g_fallen won
+PASS battle c5_g_maw won
+PASS C5-10 fallen down
+PASS C5-11 maw down
+PASS C5-12 c5_done
+PASS crown received
+PASS C5-13 epilogue flag
+PASS end_game -> title screen
+PASS credits from ch5
+
+主线执行了 73/91 个本章脚本；扫尾补跑：c5_capital_closed, c5_serin_wait, c5_serin_after2, c5_shop_arms, c5_knight_a2, c5_campfire2, c5_tip_crest, c5_acolyte2, c5_trap_gate_msg, c5_gate_closed, c5_heart_sign, c5_maw_retry, c5_cit_look_1, c5_cit_look_2, c5_cit_look_3, c5_cit_look_4, c5_cit_look_5, c5_cit_look_6
+PASS all ch5 scripts executed (91/91)
+PASS all regular c5 groups fought
+PASS vesta bgm boss2 (boss2)
+PASS fallen bgm greycrown (greycrown)
+PASS maw bgm final_boss (final_boss)
+
+战斗记录：
+  c5_g_vesta       win  9761 帧
+  c5_g_ashhands    win  1757 帧
+  c5_g_fallen      win  11129 帧
+  c5_g_maw         win  22061 帧
+  c5_g_maw         win  23051 帧
+  c5_g_tower1      win  1578 帧
+  c5_g_tower2      win  2244 帧
+  c5_g_tower3      win  1638 帧
+  c5_g_abyss1_1    win  1716 帧
+  c5_g_abyss1_2    win  1752 帧
+  c5_g_abyss1_3    win  2466 帧
+  c5_g_ashhands    win  1806 帧
+  c5_g_abyss2_1    win  1392 帧
+  c5_g_abyss2_2    win  2412 帧
+  c5_g_abyss2_3    win  1560 帧
+  c5_g_abyss2_4    win  1440 帧
+战斗中英雄身上出现过的状态（作弊清除前的计数）： {"sleep":8,"stone":9,"poison":28,"silence":11}
+
+数值参考（自动普攻、无治疗操作，仅看敌方伤害强度）：
+  c5_g_vesta   Lv35 结果=lose  单次最大伤害=69%最大HP  Boss剩余≈99%  帧=2147
+  c5_g_fallen  Lv38 结果=lose  单次最大伤害=73%最大HP  Boss剩余≈96%  帧=2387
+  c5_g_maw     Lv40 结果=lose  单次最大伤害=66%最大HP  Boss剩余≈100%  帧=1829
+
+==== errors: [33m0[39m

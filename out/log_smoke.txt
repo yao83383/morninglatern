@@ -1,0 +1,130 @@
+[intro] scene=map map=home pos=6,5 party=silas,mira lv=1/1 gold=100 busy=0 ui=0 errors=0
+battle f_jelly2 manual ok frames [33m429[39m hp 169/123/245
+battle f_wolf auto ok frames [33m277[39m hp 169/123/245
+battle f_jelly_shroom manual ok frames [33m521[39m hp 169/123/244
+battle f_wolf2 auto ok frames [33m493[39m hp 169/123/245
+battle f_beetle manual ok frames [33m525[39m hp 159/123/245
+battle f_shroom3 auto ok frames [33m721[39m hp 166/122/243
+battle c1_bat2 manual ok frames [33m1168[39m hp 134/79/224
+battle c1_imp_bat auto ok frames [33m1133[39m hp 113/88/234
+battle c1_bones manual ok frames [33m521[39m hp 169/123/219
+battle c1_wisp_bat auto ok frames [33m1013[39m hp 158/100/198
+battle c1_imp2 manual ok frames [33m925[39m hp 169/111/212
+battle c1_bat3 auto ok frames [33m1289[39m hp 99/92/214
+battle bran_ambush manual ok frames [33m1561[39m hp 169/86/220
+battle cv2_bones2 auto ok frames [33m1729[39m hp 55/74/192
+battle cv2_mix manual ok frames [33m2061[39m hp 0/0/0
+battle cv2_beetle auto ok frames [33m2149[39m hp 21/74/108
+battle cv2_wisp2 manual ok frames [33m1190[39m hp 56/44/139
+battle cv2_bat3 auto ok frames [33m2185[39m hp 0/0/0
+battle boss_golem manual ok frames [33m3685[39m hp 0/0/0
+battle c2_g_marsh1 auto ok frames [33m2849[39m hp 0/0/20
+battle c2_g_marsh2 manual ok frames [33m240[39m hp 169/56/245
+battle c2_g_marsh3 auto ok frames [33m1961[39m hp 0/0/0
+battle c2_g_marsh4 manual ok frames [33m2393[39m hp 0/0/0
+battle c2_g_t1_1 auto ok frames [33m3021[39m hp 0/0/28
+battle c2_g_t1_2 manual ok frames [33m2061[39m hp 0/0/0
+battle c2_g_t1_3 auto ok frames [33m2345[39m hp 0/0/0
+battle c2_g_t1_4 manual ok frames [33m1892[39m hp 40/14/51
+battle c2_g_t2_1 auto ok frames [33m2189[39m hp 0/0/0
+battle c2_g_t2_2 manual ok frames [33m892[39m hp 53/46/245
+battle c2_g_t2_3 auto ok frames [33m1881[39m hp 0/0/0
+battle c2_g_t2_4 manual ok frames [33m1553[39m hp 0/0/0
+battle c2_g_t3_1 auto ok frames [33m1781[39m hp 0/0/0
+battle c2_g_t3_2 manual ok frames [33m1177[39m hp 0/0/0
+battle c2_g_t3_3 auto ok frames [33m1425[39m hp 0/0/0
+battle c2_g_boss manual ok frames [33m1197[39m hp 0/0/0
+battle c3_g_sea1 auto ok frames [33m1373[39m hp 0/0/0
+battle c3_g_sea2 manual ok frames [33m1205[39m hp 0/0/0
+battle c3_g_sea3 auto ok frames [33m969[39m hp 0/0/0
+battle c3_g_des1 manual ok frames [33m1625[39m hp 0/0/0
+battle c3_g_des2 auto ok frames [33m1277[39m hp 0/0/0
+battle c3_g_des3 manual ok frames [33m1833[39m hp 0/0/0
+battle c3_g_des4 auto ok frames [33m961[39m hp 0/0/0
+battle c3_g_t1_1 manual ok frames [33m1301[39m hp 0/0/0
+battle c3_g_t1_2 auto ok frames [33m2381[39m hp 0/0/0
+battle c3_g_t1_3 manual ok frames [33m1249[39m hp 0/0/0
+battle c3_g_t1_4 auto ok frames [33m1345[39m hp 0/0/0
+battle c3_g_t2_1 manual ok frames [33m1301[39m hp 0/0/0
+battle c3_g_t2_2 auto ok frames [33m1713[39m hp 0/0/0
+battle c3_g_t2_3 manual ok frames [33m1117[39m hp 0/0/0
+battle c3_g_t2_4 auto ok frames [33m1345[39m hp 0/0/0
+battle c3_g_cultists manual ok frames [33m467[39m hp 0/43/245
+battle c3_g_boss auto ok frames [33m729[39m hp 0/0/0
+battle c4_g_snow1 manual ok frames [33m685[39m hp 0/0/0
+battle c4_g_snow2 auto ok frames [33m933[39m hp 0/0/0
+battle c4_g_snow3 manual ok frames [33m680[39m hp 112/75/0
+battle c4_g_snow4 auto ok frames [33m849[39m hp 0/0/0
+battle c4_g_snow5 manual ok frames [33m737[39m hp 0/0/0
+battle c4_g_m1_1 auto ok frames [33m673[39m hp 0/0/0
+battle c4_g_m1_2 manual ok frames [33m461[39m hp 0/0/0
+battle c4_g_m1_3 auto ok frames [33m453[39m hp 0/0/0
+battle c4_g_m1_4 manual ok frames [33m473[39m hp 0/0/0
+battle c4_g_m2_1 auto ok frames [33m821[39m hp 0/0/0
+battle c4_g_m2_2 manual ok frames [33m797[39m hp 0/0/0
+battle c4_g_m2_3 auto ok frames [33m817[39m hp 0/0/0
+battle c4_g_m2_4 manual ok frames [33m701[39m hp 0/0/0
+battle c4_g_boss auto ok frames [33m921[39m hp 0/0/0
+battle c5_g_tower1 manual ok frames [33m577[39m hp 0/0/0
+battle c5_g_tower2 auto ok frames [33m741[39m hp 0/0/0
+battle c5_g_tower3 manual ok frames [33m541[39m hp 0/0/0
+battle c5_g_abyss1_1 auto ok frames [33m781[39m hp 0/0/0
+battle c5_g_abyss1_2 manual ok frames [33m741[39m hp 0/0/0
+battle c5_g_abyss1_3 auto ok frames [33m821[39m hp 0/0/0
+battle c5_g_ashhands manual ok frames [33m1009[39m hp 0/0/0
+battle c5_g_abyss2_1 auto ok frames [33m885[39m hp 0/0/0
+battle c5_g_abyss2_2 manual ok frames [33m897[39m hp 0/0/0
+battle c5_g_abyss2_3 auto ok frames [33m749[39m hp 0/0/0
+battle c5_g_abyss2_4 manual ok frames [33m853[39m hp 0/0/0
+battle c5_g_vesta auto ok frames [33m393[39m hp 0/0/0
+battle c5_g_fallen manual ok frames [33m229[39m hp 0/0/0
+battle c5_g_maw auto ok frames [33m581[39m hp 0/0/0
+[battles] scene=map map=home pos=6,5 party=silas,mira,bran lv=8/8/8 gold=883 busy=0 ui=0 errors=0
+[menus] scene=map map=home pos=6,4 party=silas,mira,bran lv=8/8/8 gold=5000 busy=0 ui=0 errors=0
+[scripts] scene=map map=home pos=6,5 party=silas,mira,bran,eileen lv=8/8/8/1 gold=116723 busy=0 ui=0 errors=0
+walk village -> field battles [33m20[39m
+walk home -> home battles [33m20[39m
+walk elder_house -> village battles [33m20[39m
+walk church -> church battles [33m20[39m
+walk shop_items -> shop_items battles [33m20[39m
+walk shop_arms -> shop_arms battles [33m20[39m
+walk inn -> inn battles [33m20[39m
+walk field -> field battles [33m25[39m
+walk cave1 -> cave1 battles [33m29[39m
+walk cave2 -> cave2 battles [33m29[39m
+walk world -> world battles [33m29[39m
+walk c2_town -> c2_town battles [33m29[39m
+walk c2_shop -> c2_shop battles [33m29[39m
+walk c2_inn -> c2_inn battles [33m29[39m
+walk c2_academy -> c2_academy battles [33m29[39m
+walk c2_lighthouse -> c2_lighthouse battles [33m29[39m
+walk c2_marsh -> c2_marsh battles [33m30[39m
+walk c2_dungeon1 -> c2_dungeon2 battles [33m30[39m
+walk c2_dungeon2 -> c2_dungeon2 battles [33m30[39m
+walk c2_dungeon3 -> c2_dungeon3 battles [33m30[39m
+walk c3_town -> c3_town battles [33m30[39m
+walk c3_inn -> c3_inn battles [33m30[39m
+walk c3_shop -> c3_shop battles [33m30[39m
+walk c3_house -> c3_house battles [33m30[39m
+walk c3_desert -> c3_desert battles [33m30[39m
+walk c3_dungeon1 -> c3_dungeon1 battles [33m30[39m
+walk c3_dungeon2 -> c3_dungeon3 battles [33m30[39m
+walk c3_dungeon3 -> c3_dungeon3 battles [33m30[39m
+walk c4_town -> c4_town battles [33m30[39m
+walk c4_inn -> c4_town battles [33m30[39m
+walk c4_shop -> world battles [33m30[39m
+walk c4_snowfield -> c4_dungeon1 battles [33m30[39m
+walk c4_dungeon1 -> c4_dungeon1 battles [33m30[39m
+walk c4_dungeon2 -> c4_dungeon2 battles [33m30[39m
+walk c4_dungeon3 -> c4_dungeon3 battles [33m30[39m
+walk c5_castle -> c5_castle battles [33m30[39m
+walk c5_castle_in -> c5_castle_in battles [33m30[39m
+walk c5_tower1 -> c5_tower2 battles [33m30[39m
+walk c5_tower2 -> c5_tower2 battles [33m30[39m
+walk c5_abyss1 -> c5_abyss1 battles [33m30[39m
+walk c5_abyss2 -> c5_abyss1 battles [33m30[39m
+walk c5_abyss3 -> c5_abyss3 battles [33m30[39m
+[walk] scene=title map=c5_abyss3 pos=8,8 party=silas,mira,bran,eileen lv=9/9/8/5 gold=117162 busy=0 ui=0 errors=0
+save [33mtrue[39m load [33mtrue[39m latest [33m1[39m
+
+==== errors: [33m0[39m

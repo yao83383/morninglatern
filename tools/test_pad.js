@@ -1,0 +1,22 @@
+// 浮动摇杆转向测试
+const lis = {};
+global.wx = { onTouchStart: (f) => (lis.s = f), onTouchMove: (f) => (lis.m = f), onTouchEnd: (f) => (lis.e = f), onTouchCancel: () => {} };
+const Input = require('../js/core/input.js');
+const inp = new Input(480, 240, 1, {});
+inp.showPad = true;
+const T = (x, y) => ({ changedTouches: [{ identifier: 1, clientX: x, clientY: y }] });
+let ok = true;
+const expect = (name, want) => { const got = inp.padDir(); console.log((got === want ? 'PASS ' : 'FAIL ') + name + ' -> ' + got); if (got !== want) ok = false; };
+lis.s(T(100, 150));
+expect('按下未移动', null);
+lis.m(T(96, 150)); expect('左移4（死区内）', null);
+lis.m(T(70, 150)); expect('左移30', 'left');
+lis.m(T(70, 143)); expect('再往上推7', 'up');
+lis.m(T(70, 130)); expect('继续上', 'up');
+lis.m(T(78, 130)); expect('向右推8', 'right');
+lis.m(T(78, 138)); expect('向下推8', 'down');
+lis.m(T(76, 139)); expect('微小抖动不转向', 'down');
+lis.m(T(76, 128)); expect('往回拉 = 掉头向上', 'up');
+lis.m(T(64, 128)); expect('再左', 'left');
+lis.e(T(0, 0)); expect('松手', null);
+process.exit(ok ? 0 : 1);
