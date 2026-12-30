@@ -103,23 +103,25 @@ function* mainMenu(game) {
   while (true) {
     const left = ADS.remaining();
     const items = [
-      { text: '物品' }, { text: '技能' }, { text: '装备' }, { text: '状态' }, { text: '队列' }, { text: '任务' }, { text: '存档' },
-      { text: '补给', right: left + '/' + ADS.CONFIG.dailyLimit, color: '#a0ffa0' },
-      { text: '设置' },
+      { id: 'item', text: '物品' }, { id: 'skill', text: '技能' }, { id: 'equip', text: '装备' }, { id: 'status', text: '状态' },
+      { id: 'order', text: '队列' }, { id: 'quest', text: '任务' }, { id: 'save', text: '存档' },
     ];
+    if (ADS.enabled()) items.push({ id: 'ad', text: '补给', right: left + '/' + ADS.CONFIG.dailyLimit, color: '#a0ffa0' });
+    items.push({ id: 'settings', text: '设置' });
     const list = new UI.List(game, { items, x: W - 106, y: game.top, w: 100, rowH: 16, size: 12, maxRows: 9, cursor: cur });
     const c = yield* UI.run(game, list);
     if (c < 0) break;
     cur = c;
-    if (c === 0) yield* itemMenu(game);
-    else if (c === 1) yield* skillMenu(game);
-    else if (c === 2) yield* equipMenu(game);
-    else if (c === 3) yield* statusMenu(game);
-    else if (c === 4) yield* orderMenu(game);
-    else if (c === 5) yield* questMenu(game);
-    else if (c === 6) yield* saveMenu(game, true);
-    else if (c === 7) yield* adSupply(game);
-    else if (c === 8 && (yield* settingsMenu(game)) === 'title') {
+    const id = items[c].id;
+    if (id === 'item') yield* itemMenu(game);
+    else if (id === 'skill') yield* skillMenu(game);
+    else if (id === 'equip') yield* equipMenu(game);
+    else if (id === 'status') yield* statusMenu(game);
+    else if (id === 'order') yield* orderMenu(game);
+    else if (id === 'quest') yield* questMenu(game);
+    else if (id === 'save') yield* saveMenu(game, true);
+    else if (id === 'ad') yield* adSupply(game);
+    else if (id === 'settings' && (yield* settingsMenu(game)) === 'title') {
       game.ui.splice(game.ui.indexOf(bg), 1);
       game.toTitle();
       return;

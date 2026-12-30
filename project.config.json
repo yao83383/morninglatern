@@ -1,7 +1,7 @@
 {
   "description": "晨灯物语 Demo",
   "projectname": "starlantern",
-  "appid": "wxc4e0b7e7a140e9bc",
+  "appid": "wx57e63f5dc507306b",
   "compileType": "game",
   "setting": {
     "urlCheck": false,
@@ -50,6 +50,14 @@
       {
         "value": "art_src",
         "type": "folder"
+      },
+      {
+        "value": "bug.png",
+        "type": "file"
+      },
+      {
+        "value": "README.md",
+        "type": "file"
       }
     ],
     "include": []

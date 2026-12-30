@@ -3,6 +3,8 @@
 // adUnitId 为空时使用模拟广告（开发调试用）。
 const CONFIG = {
   adUnitId: '',
+  // 开发调试：没有广告位 ID 时也显示补给入口并使用模拟广告。正式发布前保持 false
+  devSimulate: false,
 };
 
 const DB = require('../data/db.js');
@@ -31,6 +33,11 @@ function adState() {
     s.ad.n = 0;
   }
   return s.ad;
+}
+// 广告功能是否开放：有广告位 ID，或开发模拟开关打开（浏览器预览默认打开）
+function enabled() {
+  if (CONFIG.adUnitId) return !!wx.createRewardedVideoAd;
+  return !!(CONFIG.devSimulate || (typeof GameGlobal !== 'undefined' && GameGlobal.__adDevSimulate));
 }
 function remaining() {
   return Math.max(0, CONFIG.dailyLimit - adState().n);
@@ -254,4 +261,4 @@ class SimAd {
   }
 }
 
-module.exports = { decayAt, nextIndex, CONFIG, RW, RANK, show, remaining, cooldownLeft, poolInfo, rollReward, rollBoxes, boxOdds, grant, markWatched, pityLeft, currentTier };
+module.exports = { enabled, decayAt, nextIndex, CONFIG, RW, RANK, show, remaining, cooldownLeft, poolInfo, rollReward, rollBoxes, boxOdds, grant, markWatched, pityLeft, currentTier };

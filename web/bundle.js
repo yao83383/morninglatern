@@ -365,7 +365,7 @@ class Input {
         let role = 'tap';
         if (self.showPad) {
           if (d2(p, self.btnMenu) < Math.pow(self.btnMenu.r * 1.4, 2)) role = 'menu';
-          else if (d2(p, self.btnAd) < Math.pow(self.btnAd.r * 1.4, 2)) role = 'ad';
+          else if (self.adEnabled && self.adEnabled() && d2(p, self.btnAd) < Math.pow(self.btnAd.r * 1.4, 2)) role = 'ad';
           else if (d2(p, self.btnA) < Math.pow(self.btnA.r * 1.5, 2)) role = 'a';
           else if (d2(p, self.btnB) < Math.pow(self.btnB.r * 1.5, 2)) role = 'b';
           else if (p.x < self.W * 0.55 && !self.padTouch()) role = 'pad'; // 浮动摇杆：左侧任意位置按下即为中心
@@ -14423,6 +14423,7 @@ class Game {
     this.buf = G.newCanvas(this.W, this.H);
     this.bctx = this.buf.getContext('2d');
     this.input = new Input(this.W, this.H, cs, { ox: this.ox, capL: this.capL, capY: this.capY });
+    this.input.adEnabled = () => require('./systems/ads.js').enabled();
     this.tasks = new Tasks();
     this.tasks.onError = (e) => {
       this.busy = 0;
@@ -16379,7 +16380,7 @@ class MapScene {
       inp.consume();
       return game.openMenu();
     }
-    if (inp.pressed.ad) {
+    if (inp.pressed.ad && require('../systems/ads.js').enabled()) {
       inp.consume();
       return game.runTask(require('../ui/adpanel.js').adSupply(game));
     }
@@ -16723,7 +16724,7 @@ class MapScene {
     btn(inp.btnA, '调查', inp.held.a);
     btn(inp.btnB, '跑', inp.held.b);
     // 广告补给礼盒
-    require('../ui/adpanel.js').drawGiftButton(ctx, inp.btnAd, this.t, inp.held.ad, require('../systems/ads.js').remaining());
+    if (require('../systems/ads.js').enabled()) require('../ui/adpanel.js').drawGiftButton(ctx, inp.btnAd, this.t, inp.held.ad, require('../systems/ads.js').remaining());
     // 菜单按钮
     const mb = inp.btnMenu;
     ctx.globalAlpha = 0.45;
@@ -17054,6 +17055,8 @@ __mods["js/systems/ads.js"]=function(module,exports,require){
 // adUnitId 为空时使用模拟广告（开发调试用）。
 const CONFIG = {
   adUnitId: '',
+  // 开发调试：没有广告位 ID 时也显示补给入口并使用模拟广告。正式发布前保持 false
+  devSimulate: false,
 };
 
 const DB = require('../data/db.js');
@@ -17082,6 +17085,11 @@ function adState() {
     s.ad.n = 0;
   }
   return s.ad;
+}
+// 广告功能是否开放：有广告位 ID，或开发模拟开关打开（浏览器预览默认打开）
+function enabled() {
+  if (CONFIG.adUnitId) return !!wx.createRewardedVideoAd;
+  return !!(CONFIG.devSimulate || (typeof GameGlobal !== 'undefined' && GameGlobal.__adDevSimulate));
 }
 function remaining() {
   return Math.max(0, CONFIG.dailyLimit - adState().n);
@@ -17305,7 +17313,7 @@ class SimAd {
   }
 }
 
-module.exports = { decayAt, nextIndex, CONFIG, RW, RANK, show, remaining, cooldownLeft, poolInfo, rollReward, rollBoxes, boxOdds, grant, markWatched, pityLeft, currentTier };
+module.exports = { enabled, decayAt, nextIndex, CONFIG, RW, RANK, show, remaining, cooldownLeft, poolInfo, rollReward, rollBoxes, boxOdds, grant, markWatched, pityLeft, currentTier };
 
 };
 __mods["js/systems/audio.js"]=function(module,exports,require){
@@ -19745,23 +19753,25 @@ function* mainMenu(game) {
   while (true) {
     const left = ADS.remaining();
     const items = [
-      { text: '物品' }, { text: '技能' }, { text: '装备' }, { text: '状态' }, { text: '队列' }, { text: '任务' }, { text: '存档' },
-      { text: '补给', right: left + '/' + ADS.CONFIG.dailyLimit, color: '#a0ffa0' },
-      { text: '设置' },
+      { id: 'item', text: '物品' }, { id: 'skill', text: '技能' }, { id: 'equip', text: '装备' }, { id: 'status', text: '状态' },
+      { id: 'order', text: '队列' }, { id: 'quest', text: '任务' }, { id: 'save', text: '存档' },
     ];
+    if (ADS.enabled()) items.push({ id: 'ad', text: '补给', right: left + '/' + ADS.CONFIG.dailyLimit, color: '#a0ffa0' });
+    items.push({ id: 'settings', text: '设置' });
     const list = new UI.List(game, { items, x: W - 106, y: game.top, w: 100, rowH: 16, size: 12, maxRows: 9, cursor: cur });
     const c = yield* UI.run(game, list);
     if (c < 0) break;
     cur = c;
-    if (c === 0) yield* itemMenu(game);
-    else if (c === 1) yield* skillMenu(game);
-    else if (c === 2) yield* equipMenu(game);
-    else if (c === 3) yield* statusMenu(game);
-    else if (c === 4) yield* orderMenu(game);
-    else if (c === 5) yield* questMenu(game);
-    else if (c === 6) yield* saveMenu(game, true);
-    else if (c === 7) yield* adSupply(game);
-    else if (c === 8 && (yield* settingsMenu(game)) === 'title') {
+    const id = items[c].id;
+    if (id === 'item') yield* itemMenu(game);
+    else if (id === 'skill') yield* skillMenu(game);
+    else if (id === 'equip') yield* equipMenu(game);
+    else if (id === 'status') yield* statusMenu(game);
+    else if (id === 'order') yield* orderMenu(game);
+    else if (id === 'quest') yield* questMenu(game);
+    else if (id === 'save') yield* saveMenu(game, true);
+    else if (id === 'ad') yield* adSupply(game);
+    else if (id === 'settings' && (yield* settingsMenu(game)) === 'title') {
       game.ui.splice(game.ui.indexOf(bg), 1);
       game.toTitle();
       return;

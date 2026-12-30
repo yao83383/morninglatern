@@ -46,6 +46,7 @@ class Game {
     this.buf = G.newCanvas(this.W, this.H);
     this.bctx = this.buf.getContext('2d');
     this.input = new Input(this.W, this.H, cs, { ox: this.ox, capL: this.capL, capY: this.capY });
+    this.input.adEnabled = () => require('./systems/ads.js').enabled();
     this.tasks = new Tasks();
     this.tasks.onError = (e) => {
       this.busy = 0;

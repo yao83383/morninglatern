@@ -56,7 +56,7 @@ class Input {
         let role = 'tap';
         if (self.showPad) {
           if (d2(p, self.btnMenu) < Math.pow(self.btnMenu.r * 1.4, 2)) role = 'menu';
-          else if (d2(p, self.btnAd) < Math.pow(self.btnAd.r * 1.4, 2)) role = 'ad';
+          else if (self.adEnabled && self.adEnabled() && d2(p, self.btnAd) < Math.pow(self.btnAd.r * 1.4, 2)) role = 'ad';
           else if (d2(p, self.btnA) < Math.pow(self.btnA.r * 1.5, 2)) role = 'a';
           else if (d2(p, self.btnB) < Math.pow(self.btnB.r * 1.5, 2)) role = 'b';
           else if (p.x < self.W * 0.55 && !self.padTouch()) role = 'pad'; // 浮动摇杆：左侧任意位置按下即为中心

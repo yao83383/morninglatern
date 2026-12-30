@@ -330,7 +330,7 @@ class MapScene {
       inp.consume();
       return game.openMenu();
     }
-    if (inp.pressed.ad) {
+    if (inp.pressed.ad && require('../systems/ads.js').enabled()) {
       inp.consume();
       return game.runTask(require('../ui/adpanel.js').adSupply(game));
     }
@@ -674,7 +674,7 @@ class MapScene {
     btn(inp.btnA, '调查', inp.held.a);
     btn(inp.btnB, '跑', inp.held.b);
     // 广告补给礼盒
-    require('../ui/adpanel.js').drawGiftButton(ctx, inp.btnAd, this.t, inp.held.ad, require('../systems/ads.js').remaining());
+    if (require('../systems/ads.js').enabled()) require('../ui/adpanel.js').drawGiftButton(ctx, inp.btnAd, this.t, inp.held.ad, require('../systems/ads.js').remaining());
     // 菜单按钮
     const mb = inp.btnMenu;
     ctx.globalAlpha = 0.45;

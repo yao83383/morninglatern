@@ -3,6 +3,7 @@
   var screen = document.getElementById('screen');
   var first = true;
   window.GameGlobal = window;
+  window.__adDevSimulate = true; // 浏览器预览：显示补给入口并使用模拟广告
   function touchList(e) {
     var out = [];
     if (e.changedTouches) {

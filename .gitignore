@@ -12,3 +12,9 @@ $RECYCLE.BIN/
 
 # Node.js
 node_modules/
+
+# 晨灯物语
+# 调试截图、测试日志
+out/
+# 开发者工具的本机个人设置
+project.private.config.json
